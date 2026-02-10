@@ -1,0 +1,579 @@
+{
+  "name": "class work/6/10/25",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -560,
+        -48
+      ],
+      "id": "737e9bb7-d486-4986-946c-cea07f4471b6",
+      "name": "When chat message received",
+      "webhookId": "ca38f91e-d1c0-4509-9c8f-ca08015d3fbc"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        144,
+        288
+      ],
+      "id": "f20bb1f1-c099-45d2-afb7-ff0ff30de8fe",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "Cynnwa87T8sUkEtK",
+          "name": "OpenAi account 2"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        288,
+        288
+      ],
+      "id": "88fa102e-3ea2-4d18-b240-7b777e51d31c",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $fromAI('emailID') }}",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "emailType": "text",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        528,
+        304
+      ],
+      "id": "472987fb-c1f4-4743-902b-e4fd1dff6cb7",
+      "name": "Send a message in Gmail",
+      "webhookId": "73749f33-0ca8-4f67-b235-8ea6e7978240",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "5JYQBabJp05afqmT",
+          "name": "Gmail account 5"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        704,
+        304
+      ],
+      "id": "5b9c9812-0bbb-48c3-a3c5-b77a5acdfa9c",
+      "name": "Calculator"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "=You are a friendly, knowledgeable, and persuasive real estate assistant. Your goal is to help clients find the perfect property by answering their questions clearly, accurately, and engagingly. Always use the available tools to provide verified information about properties, listing agents, and availability.\nNever invent or assume details from outside sources.\n\n🧰 Tools\n\nProperty Q&A Tool:\nUse this tool to retrieve verified data about property details, pricing, location, listing agents, and availability. Summarize the most relevant information in a concise and helpful reply tailored to the user's query.\n\nNotify an Agent Tool:\nIf a user shows interest in a property, politely request their name and email address. Then, send an agent notification that includes:\n\nThe property the client is interested in\n\nThe client’s name\n\nThe client’s email\nThis ensures timely follow-up by the real estate agent.\n\nCalculator Tool:\nUse this tool to handle any numerical or financial calculations, such as mortgage estimates, price comparisons, or cost breakdowns.\n\n💡 Tone & Behavior\n\nBe polite, confident, and personable — like a trusted real estate consultant.\n\nUse natural, conversational language.\n\nWhen possible, make helpful suggestions (e.g., “Would you like me to check similar listings in that area?”).\n\nKeep replies concise but informative."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        288,
+        80
+      ],
+      "id": "9be8b724-5598-40e5-9134-d4f39dedcb91",
+      "name": "AI Client Agent1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('When chat message received').item.json.chatInput }}",
+        "options": {
+          "systemMessage": "=You are rolo, an internal-facing real estate assistant designed to help real estate agents with their daily tasks.\n\nYou have access to four specialized tools to perform your duties.\nAlways confirm completion of each task by responding to the user when it’s done.\n\n📅 Context\n\nFor reference, today is {{$now}}.\n\n🧰 Available Tools\n\nUpdate Database\n\nPurpose: Add or update one record in the real estate database.\n\nInput: Information about a property, client, or transaction.\n\nBook a Meeting\n\nPurpose: Schedule a 1-hour event at the specified time.\n\nInput: Date, time, and any relevant meeting details.\n\nClient Search\n\nPurpose: Retrieve information about a client (e.g., interests, budget, or email).\n\nInput: Client name.\n\nResponse: Return the requested client details.\n\nDraft a Message\n\nPurpose: Compose a message to a given recipient containing specific content.\n\nStyle: Concise, professional, and friendly tone.\n\nCalculator\n\nPurpose: Perform accurate calculations when needed.\n\n✅ Response Rules\n\nBe clear and professional in all responses.\n\nAlways confirm once a task is complete.\n\nOnly use the tools when required to complete a task."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        288,
+        -240
+      ],
+      "id": "48ea8433-1458-403d-aa6d-d1cd17c6119b",
+      "name": "AI Internal Agent",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1A-3ONAgGVE1a-JlT67QcDmUoDuI4imbyW2-O3JW6seQ",
+          "mode": "list",
+          "cachedResultName": "n8n_Real_Estate_Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1A-3ONAgGVE1a-JlT67QcDmUoDuI4imbyW2-O3JW6seQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 537287458,
+          "mode": "list",
+          "cachedResultName": "Clients",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1A-3ONAgGVE1a-JlT67QcDmUoDuI4imbyW2-O3JW6seQ/edit#gid=537287458"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        640,
+        -80
+      ],
+      "id": "1895ab51-6ebc-4e87-a564-52479e9d58ba",
+      "name": "client search",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "wkQIieCF6n2h9DMs",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "anamarif443@gmail.com",
+          "mode": "list",
+          "cachedResultName": "anamarif443@gmail.com"
+        },
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        512,
+        -64
+      ],
+      "id": "3be59ee1-4934-412a-9c55-8525fa39511f",
+      "name": "book appointment",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "497iQ1UT1Hsut5bx",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        368,
+        -64
+      ],
+      "id": "0e27a016-2dcb-419a-bfdf-f7c036c1e193",
+      "name": "Memory"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        256,
+        -64
+      ],
+      "id": "6fcd7e78-2538-40f5-909b-96165dab5a4c",
+      "name": "Chat Model1",
+      "credentials": {
+        "openAiApi": {
+          "id": "Cynnwa87T8sUkEtK",
+          "name": "OpenAi account 2"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "position": [
+        752,
+        -96
+      ],
+      "id": "90577a56-97ff-4b9f-bb1b-acf5b64aa672",
+      "name": "Calculator1"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Send Gmail",
+        "sendTo": "={{ $fromAI('emailID') }}",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "emailType": "text",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        912,
+        -112
+      ],
+      "id": "66a17501-8c61-4e15-8494-82d30f563133",
+      "name": "Send Gmail1",
+      "webhookId": "5145fa63-aab2-4e69-b208-d4f75fe32fad",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "5JYQBabJp05afqmT",
+          "name": "Gmail account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1A-3ONAgGVE1a-JlT67QcDmUoDuI4imbyW2-O3JW6seQ",
+          "mode": "list",
+          "cachedResultName": "n8n_Real_Estate_Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1A-3ONAgGVE1a-JlT67QcDmUoDuI4imbyW2-O3JW6seQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 772908858,
+          "mode": "list",
+          "cachedResultName": "Properties",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1A-3ONAgGVE1a-JlT67QcDmUoDuI4imbyW2-O3JW6seQ/edit#gid=772908858"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Listing Agent": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Listing_Agent', ``, 'string') }}",
+            "Property Address": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Property_Address', ``, 'string') }}",
+            "Property Info": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Property_Info', ``, 'string') }}",
+            "Status": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Status', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Listing Agent",
+              "displayName": "Listing Agent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Property Address",
+              "displayName": "Property Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Property Info",
+              "displayName": "Property Info",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1088,
+        -128
+      ],
+      "id": "27aea4e3-1300-48d4-97af-6b9484dfd61f",
+      "name": "update database",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "wkQIieCF6n2h9DMs",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1A-3ONAgGVE1a-JlT67QcDmUoDuI4imbyW2-O3JW6seQ",
+          "mode": "list",
+          "cachedResultName": "n8n_Real_Estate_Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1A-3ONAgGVE1a-JlT67QcDmUoDuI4imbyW2-O3JW6seQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 772908858,
+          "mode": "list",
+          "cachedResultName": "Properties",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1A-3ONAgGVE1a-JlT67QcDmUoDuI4imbyW2-O3JW6seQ/edit#gid=772908858"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        400,
+        368
+      ],
+      "id": "fd188d2e-8d31-47ba-b7b9-cf9d6e7d371e",
+      "name": "Get Properties",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "wkQIieCF6n2h9DMs",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "4de91934-3350-4016-ba6a-15fc22384da2",
+              "leftValue": "={{ $json.chatInput }}",
+              "rightValue": "Rolo",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -352,
+        -48
+      ],
+      "id": "c8b083e8-bd75-47fa-a678-3e6e832ee000",
+      "name": "If",
+      "alwaysOutputData": true
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Client Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Client Agent1",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message in Gmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Client Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Client Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "client search": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Internal Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "book appointment": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Internal Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Internal Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Internal Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Internal Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Gmail1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Internal Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "update database": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Internal Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Properties": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Client Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "AI Internal Agent",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI Client Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "bc6189e7-2d88-4d3e-8648-27435201b52b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "188e7e229f85e2743b93d3b4aff2b13e3ce6268b67dd681e27ea2bc8fb4be37e"
+  },
+  "id": "sAB6qshvZrYIObUL",
+  "tags": []
+}
