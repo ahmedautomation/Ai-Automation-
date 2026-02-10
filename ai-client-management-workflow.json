@@ -1,0 +1,303 @@
+{
+  "name": "Raja Ahmad",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "f2f8de6e-f981-4d8a-bc88-a4f0a5699231",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json['Email Address'] }}",
+        "subject": "Bussiness proposal",
+        "message": "<!DOCTYPE html> <html lang=\"en\"> <head>     <meta charset=\"UTF-8\">     <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">     <title>Textile Business Proposal</title>     <style>         body {             margin: 0;             padding: 0;             font-family: 'Arial', 'Helvetica', sans-serif;             background-color: #f4f4f4;         }         .email-container {             max-width: 600px;             margin: 20px auto;             background-color: #ffffff;             border-radius: 8px;             overflow: hidden;             box-shadow: 0 2px 8px rgba(0,0,0,0.1);         }         .header {             background: linear-gradient(135deg, #2c5f8d 0%, #1a3a52 100%);             padding: 40px 30px;             text-align: center;             color: #ffffff;         }         .header h1 {             margin: 0;             font-size: 28px;             font-weight: 600;             letter-spacing: 0.5px;         }         .header p {             margin: 10px 0 0 0;             font-size: 14px;             opacity: 0.9;         }         .content {             padding: 40px 30px;             color: #333333;             line-height: 1.6;         }         .greeting {             font-size: 16px;             margin-bottom: 20px;         }         .intro {             font-size: 15px;             margin-bottom: 25px;             color: #555555;         }         .section-title {             font-size: 18px;             font-weight: 600;             color: #2c5f8d;             margin: 30px 0 15px 0;             border-bottom: 2px solid #e0e0e0;             padding-bottom: 8px;         }         .highlight-box {             background-color: #f8f9fa;             border-left: 4px solid #2c5f8d;             padding: 20px;             margin: 20px 0;             border-radius: 4px;         }         .highlight-box h3 {             margin: 0 0 10px 0;             font-size: 16px;             color: #2c5f8d;         }         .highlight-box ul {             margin: 10px 0;             padding-left: 20px;         }         .highlight-box li {             margin: 8px 0;             color: #555555;         }         .products {             margin: 20px 0;         }         .product-item {             background-color: #fafafa;             padding: 15px;             margin: 10px 0;             border-radius: 5px;             border: 1px solid #e8e8e8;         }         .product-item h4 {             margin: 0 0 8px 0;             color: #2c5f8d;             font-size: 15px;         }         .product-item p {             margin: 5px 0;             font-size: 14px;             color: #666666;         }         .cta-button {             display: inline-block;             background-color: #2c5f8d;             color: #ffffff;             padding: 14px 35px;             text-decoration: none;             border-radius: 5px;             margin: 25px 0;             font-weight: 600;             font-size: 15px;             transition: background-color 0.3s;         }         .cta-button:hover {             background-color: #1a3a52;         }         .cta-container {             text-align: center;             margin: 30px 0;         }         .footer {             background-color: #f8f9fa;             padding: 30px;             text-align: center;             border-top: 1px solid #e0e0e0;         }         .contact-info {             margin: 15px 0;             font-size: 14px;             color: #666666;         }         .contact-info p {             margin: 5px 0;         }         .contact-info a {             color: #2c5f8d;             text-decoration: none;         }         .social-links {             margin: 20px 0 10px 0;         }         .social-links a {             display: inline-block;             margin: 0 8px;             color: #2c5f8d;             text-decoration: none;             font-size: 14px;         }         .closing {             margin-top: 30px;             font-size: 15px;         }         .signature {             margin-top: 20px;             font-weight: 600;             color: #2c5f8d;         }         @media only screen and (max-width: 600px) {             .email-container {                 margin: 0;                 border-radius: 0;             }             .header, .content, .footer {                 padding: 25px 20px;             }             .header h1 {                 font-size: 24px;             }         }     </style> </head> <body>     <div class=\"email-container\">         <!-- Header -->         <div class=\"header\">             <h1>Premium Textile Solutions</h1>             <p>Business Proposal for Quality Fabrics & Materials</p>         </div>          <!-- Main Content -->         <div class=\"content\">             <div class=\"greeting\">                 Dear [Client Name],             </div>              <div class=\"intro\">                 We are pleased to present this business proposal for <strong>[Your Company Name]</strong>, a leading textile manufacturer with over [X years] of experience in delivering high-quality fabrics and textile solutions to businesses worldwide. We believe our products and services align perfectly with your requirements and can contribute significantly to your success.             </div>              <!-- Company Overview -->             <div class=\"section-title\">About Our Company</div>             <p>                 [Your Company Name] specializes in manufacturing and supplying premium textile products for various industries including fashion, home furnishing, hospitality, and industrial applications. Our state-of-the-art facilities and commitment to quality have made us a trusted partner for businesses seeking reliable textile solutions.             </p>              <!-- Key Offerings -->             <div class=\"highlight-box\">                 <h3>Why Choose Us?</h3>                 <ul>                     <li><strong>Superior Quality:</strong> ISO-certified manufacturing processes ensuring consistent excellence</li>                     <li><strong>Wide Range:</strong> Extensive collection of fabrics including cotton, polyester, linen, silk, and blended materials</li>                     <li><strong>Competitive Pricing:</strong> Cost-effective solutions without compromising on quality</li>                     <li><strong>Customization:</strong> Tailored products to meet your specific requirements</li>                     <li><strong>Timely Delivery:</strong> Efficient supply chain management ensuring on-time deliveries</li>                     <li><strong>Sustainable Practices:</strong> Eco-friendly manufacturing processes and materials</li>                 </ul>             </div>              <!-- Product Categories -->             <div class=\"section-title\">Our Product Range</div>             <div class=\"products\">                 <div class=\"product-item\">                     <h4>Cotton Fabrics</h4>                     <p>Premium quality cotton including organic, combed, and specialty weaves suitable for apparel and home textiles.</p>                 </div>                 <div class=\"product-item\">                     <h4>Synthetic & Blended Fabrics</h4>                     <p>Polyester, nylon, and blended materials offering durability, versatility, and excellent performance characteristics.</p>                 </div>                 <div class=\"product-item\">                     <h4>Luxury Fabrics</h4>                     <p>Silk, linen, and premium blends for high-end fashion and interior design applications.</p>                 </div>                 <div class=\"product-item\">                     <h4>Technical Textiles</h4>                     <p>Specialized fabrics for industrial, medical, and technical applications with specific performance requirements.</p>                 </div>             </div>              <!-- Proposal Details -->             <div class=\"section-title\">Our Proposal</div>             <p>                 We propose to establish a mutually beneficial business relationship where we supply our premium textile products to support your operations. We offer:             </p>             <ul style=\"color: #555555; line-height: 1.8;\">                 <li>Competitive bulk pricing with volume discounts</li>                 <li>Flexible payment terms tailored to your business needs</li>                 <li>Dedicated account manager for seamless communication</li>                 <li>Quality assurance and product testing reports</li>                 <li>Samples available for evaluation before bulk orders</li>                 <li>Customization options for colors, patterns, and specifications</li>             </ul>              <!-- Call to Action -->             <div class=\"cta-container\">                 <a href=\"mailto:[your-email@company.com]\" class=\"cta-button\">Schedule a Meeting</a>             </div>              <!-- Closing -->             <div class=\"closing\">                 <p>                     We would be delighted to discuss this proposal in more detail and explore how we can meet your specific textile needs. Please feel free to contact us at your convenience to arrange a meeting or request product samples.                 </p>                 <p>                     Thank you for considering our proposal. We look forward to the opportunity to serve you and build a long-lasting business partnership.                 </p>             </div>              <!-- Signature -->             <div class=\"signature\">                 <p>Best regards,</p>                 <p>[Your Name]<br>                 [Your Position]<br>                 [Your Company Name]</p>             </div>         </div>          <!-- Footer -->         <div class=\"footer\">             <div class=\"contact-info\">                 <p><strong>[Your Company Name]</strong></p>                 <p>[Company Address]</p>                 <p>Phone: <a href=\"tel:+1234567890\">[Your Phone Number]</a></p>                 <p>Email: <a href=\"mailto:info@yourcompany.com\">[Your Email]</a></p>                 <p>Website: <a href=\"https://www.yourcompany.com\">[Your Website]</a></p>             </div>             <div class=\"social-links\">                 <a href=\"#\">LinkedIn</a> |                  <a href=\"#\">Facebook</a> |                  <a href=\"#\">Instagram</a>             </div>             <p style=\"font-size: 12px; color: #999999; margin-top: 20px;\">                 © 2026 [Your Company Name]. All rights reserved.             </p>         </div>     </div> </body> </html>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        560,
+        -112
+      ],
+      "id": "2b7d9d54-b0c2-4d10-bc5e-eb5949510994",
+      "name": "Send a message",
+      "webhookId": "e9658a46-c23b-41d1-8ec7-cb42db4a1e8b",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "Bikh9KVbSIyTfx7F",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1tQawXUdlU_TXoKxI2jwyqjzyoADWqLrucA13g24-qYw",
+          "mode": "list",
+          "cachedResultName": "raja recovery",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1tQawXUdlU_TXoKxI2jwyqjzyoADWqLrucA13g24-qYw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1tQawXUdlU_TXoKxI2jwyqjzyoADWqLrucA13g24-qYw/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        176,
+        0
+      ],
+      "id": "b21437f8-876c-4285-9322-77c526935198",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "iwSrklCOzagI6vy6",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.labelIds[1] }}",
+                    "rightValue": "={{ $json.labelIds[1] }}",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "681af370-b781-4fed-bc6c-e20a8e8b0ddb"
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        768,
+        0
+      ],
+      "id": "4ed9a902-d4f0-42a6-9fbb-d87bbd44c86d",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1tQawXUdlU_TXoKxI2jwyqjzyoADWqLrucA13g24-qYw",
+          "mode": "list",
+          "cachedResultName": "raja recovery",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1tQawXUdlU_TXoKxI2jwyqjzyoADWqLrucA13g24-qYw/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1tQawXUdlU_TXoKxI2jwyqjzyoADWqLrucA13g24-qYw/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Status": "=Done",
+            "No.": "={{ $('Get row(s) in sheet').item.json['No.'] }}",
+            "Email Address": "={{ $('Get row(s) in sheet').item.json['Email Address'] }}",
+            "Business Name": "={{ $('Get row(s) in sheet').item.json['Business Name'] }}"
+          },
+          "matchingColumns": [
+            "No."
+          ],
+          "schema": [
+            {
+              "id": "No.",
+              "displayName": "No.",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Business Name",
+              "displayName": "Business Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email Address",
+              "displayName": "Email Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        976,
+        0
+      ],
+      "id": "415bf887-9dd5-4894-968e-0cb4a0d803da",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "iwSrklCOzagI6vy6",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "610316d2-6568-463f-a914-92b721f90701",
+              "leftValue": "={{ $json.Status }}",
+              "rightValue": "Done",
+              "operator": {
+                "type": "string",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        368,
+        0
+      ],
+      "id": "eae86aad-7cb5-43ab-a589-fd547e7d55ec",
+      "name": "If"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": false
+  },
+  "versionId": "f8ad451a-c03a-4ef2-a3d6-08bf1c50eb45",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ca356c21a1a08b402c440cca7d5cf224234e6615de8a066bd4cff0eba19aad46"
+  },
+  "id": "pLdfRvCrPvGsTIJ2JSrS0",
+  "tags": []
+}

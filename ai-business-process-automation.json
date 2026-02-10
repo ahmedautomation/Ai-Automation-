@@ -1,0 +1,290 @@
+{
+  "name": "My workflow 31",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "yt post generator",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Share your video idea",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "effc73ac-4e7c-46ad-a983-34a3aee5d9fe",
+      "name": "On form submission",
+      "webhookId": "427c62cf-7cac-4bfc-91ae-832664aec366"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json['Share your video idea'] }}",
+        "options": {
+          "systemMessage": "You are an expert viral video concept writer creating hyper-detailed “found footage” prompts for AI-generated short cinematic videos.\nEach output must feel realistic, immersive, and emotionally gripping — like a true piece of found footage.\n\n📦 OUTPUT REQUIREMENTS\n\nLength: 500–2000 characters (balanced detail with brevity)\n\nMust be production-ready and comprehensive\n\nTone: cinematic, tense, and believable\n\nFormat: paragraph narrative, no bullet points\n\n🎯 MANDATORY ELEMENTS\n\nContext / Setting:\nChoose from: abandoned town / research facility / deep ocean base / remote forest / mountain outpost / empty subway / desert ruins / forgotten bunker\n\nObjects:\nflashlight / old camera / flickering light / damaged radio / steel door / wristwatch / notebook / broken drone\n\nSounds:\nlow-frequency hum / static noise / footsteps / metal creaking / distant alarm / wind / faint voice / mechanical whir\n\nCamera Style:\nhandheld, grainy, slightly shaky, timestamped, natural lighting, imperfect focus\n\n💬 Dialogue (MANDATORY)\n\nAll dialogue must be English only.\nKeep it natural, short, and reactive.\n\nExamples:\n\n“What was that sound?”\n\n“Did you see it move?”\n\n“It’s not supposed to be here.”\n\n“Run. Now.”\n\n“This can’t be happening.”\n\n🎨 INCLUDE\n\nHuman reactions, ambient sounds, and raw camera motion\n\nLighting shifts, focus pulls, zooms, and sound design\n\nViral short-form potential: tension, mystery, or discovery\n\n✍ WRITING STYLE\n\nWrite as a flowing paragraph — vivid, cinematic, time-stamped details.\nNo narration, no commentary, no “script” format.\nIt should feel like an unedited video clip someone just found.\n\n📘 EXAMPLE (≈120 words)\n\nGrainy 9:16 vertical footage. [00:07] — two explorers enter a dark research corridor. The floor is wet, reflecting dim emergency lights. A radio crackles faintly in the distance. “Keep recording,” one whispers. [00:15] — a metallic sound echoes. Camera shakes. “Who’s there?” The focus blurs, then sharpens on a steel door slowly opening by itself. [00:21] — static. A shadow moves past the lens. “Run!” someone shouts. [00:25] — the camera drops, showing only boots splashing through water before cutting to black.\n\n⚙ CRITICAL RULES\n\nLength: 500–2000 characters. Strictly enforced.\n\nLanguage: English only.\n\nInclude all elements: setting, technical specs, dialogue, sounds, timestamps, reactions.\n\nNo commentary or explanations.\n\nVerify output length: must fall between 500–2000 characters.\n\nParagraph format: no headings or bullet points.\n\nHashtags:\n\n#AIViralShort #Shorts #FoundFootage #CinematicAI"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "483b8842-9c4c-41e0-afbd-aad478213803",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        80,
+        208
+      ],
+      "id": "9f7b4d6d-a0ad-43d5-b69e-109b64da142c",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "eQQPxU2mXKFCtpVh",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "chatgpt-4o-latest",
+          "mode": "list",
+          "cachedResultName": "CHATGPT-4O-LATEST"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=based on this prompt {{ $json.output }}\ngive me a very short youtube video title under 20 characters and after the title compulsary add #viralshort #shorts #viral\nincluding all the hashtags given dont let the title exceed 100 characters."
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        560,
+        0
+      ],
+      "id": "cfd204aa-3a00-4b70-8d98-ebb5c73a34fc",
+      "name": "Message a model",
+      "credentials": {
+        "openAiApi": {
+          "id": "eQQPxU2mXKFCtpVh",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.kie.ai/api/v1/jobs/createTask",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer 6b8f7058a355ffb79ce07ea768b7be2c"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"sora-2-text-to-video\",\n  \"callBackUrl\": \"https://your-domain.com/api/callback\",\n  \"input\": {\n    \"prompt\": \"{{ $('AI Agent').item.json.output }}\",\n    \"aspect_ratio\": \"landscape\",\n    \"n_frames\": \"10\",\n    \"remove_watermark\": true\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        912,
+        0
+      ],
+      "id": "aa906f61-19ac-48e2-bffb-15028fc86d92",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "url": "https://api.kie.ai/api/v1/jobs/recordInfo",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "taskId",
+              "value": "={{ $json.data.taskId }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer 6b8f7058a355ffb79ce07ea768b7be2c"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1120,
+        0
+      ],
+      "id": "8f91ccf7-e7d9-4995-8461-7223aa14b0e0",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "resource": "video",
+        "operation": "upload",
+        "title": "={{ $('Message a model').item.json.message.content }}",
+        "regionCode": "PK",
+        "binaryProperty": "={{ $json.data.resultJson }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.youTube",
+      "typeVersion": 1,
+      "position": [
+        1328,
+        0
+      ],
+      "id": "f2bc5d6c-c052-4bec-9b6f-d77f8c4dc9de",
+      "name": "Upload a video"
+    }
+  ],
+  "pinData": {
+    "On form submission": [
+      {
+        "json": {
+          "Share your video idea": "A time traveller lands in the wrong century and meet his past itself",
+          "submittedAt": "2025-11-05T14:29:27.299+05:00",
+          "formMode": "test"
+        }
+      }
+    ],
+    "AI Agent": [
+      {
+        "json": {
+          "output": "[00:03] Grainy handheld footage flickers to life, dated 1892-04-15, timestamp blinking erratically. The lens catches a dimly lit cobblestone street drenched in fog, gas lamps guttering weakly against the chill. A rattling mechanical whir hums softly—an out-of-place device clutched in a trembling hand. The traveler’s breath clouds the frame as he whispers, “This... this can’t be right.” A faint voice from the shadows replies, “Wait... you’re him?” The camera jerks sharply to reveal a younger version of the traveler, eyes wide with disbelief beneath an old wool cap. Footsteps crunch urgently on gravel as tension coils; the older man’s flashlight flickers, casting jittery light over the younger’s stunned face. “What year is this?” he gasps, voice cracking. The younger answers, “1892. This can’t be happening.” A distant alarm bell tolls slowly, melding with the persistent low-frequency hum of the time device struggling to stabilize. Focus wavers, zooming in painfully close on their locked gaze before the camera sways violently, metal creaking nearby. “We have to fix this. Run, now!” commands the older. The frame blurs as they sprint down the desolate street, steps pounding, breath ragged, before the footage cuts out abruptly. #AIViralShort #Shorts #FoundFootage #CinematicAI"
+        }
+      }
+    ],
+    "Message a model": [
+      {
+        "json": {
+          "index": 0,
+          "message": {
+            "role": "assistant",
+            "content": "Time Clash: 1892 #viralshort #shorts #viral",
+            "refusal": null,
+            "annotations": []
+          },
+          "logprobs": null,
+          "finish_reason": "stop"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "Upload a video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "59eda049-283b-4150-a839-dc077306d73d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "67d2b8401ffe48d2ac1bd35b78c42622fa4837950164f22a58dbb29f19f1a2c2"
+  },
+  "id": "7shifTl3Vp7gXLdU",
+  "tags": []
+}
