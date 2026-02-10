@@ -1,0 +1,352 @@
+{
+  "name": "FireCrawl",
+  "nodes": [
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.firecrawl.dev/v2/extract",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer fc-66e7d057027d46de914ca754bde33ac3"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"urls\": [\n    \"https://edifycit.com/*\"\n  ],\n  \"prompt\": \"Extract all meaningful information from this website. For each page, capture the page URL, title, headings, text content, course details, faculty information, blog posts, FAQs, contact info, and any other structured information available. Organize the data hierarchically by content type.\",\n  \"schema\": {\n    \"type\": \"object\",\n    \"properties\": {\n      \"pages\": {\n        \"type\": \"array\",\n        \"items\": {\n          \"type\": \"object\",\n          \"properties\": {\n            \"url\": { \"type\": \"string\" },\n            \"title\": { \"type\": \"string\" },\n            \"headings\": { \n              \"type\": \"array\", \n              \"items\": { \"type\": \"string\" } \n            },\n            \"text_content\": { \"type\": \"string\" },\n            \"courses\": {\n              \"type\": \"array\",\n              \"items\": {\n                \"type\": \"object\",\n                \"properties\": {\n                  \"course_name\": { \"type\": \"string\" },\n                  \"category\": { \"type\": \"string\" },\n                  \"duration\": { \"type\": \"string\" },\n                  \"syllabus\": { \"type\": \"string\" },\n                  \"price\": { \"type\": \"string\" },\n                  \"link\": { \"type\": \"string\" }\n                }\n              }\n            },\n            \"faculty\": {\n              \"type\": \"array\",\n              \"items\": {\n                \"type\": \"object\",\n                \"properties\": {\n                  \"name\": { \"type\": \"string\" },\n                  \"designation\": { \"type\": \"string\" },\n                  \"bio\": { \"type\": \"string\" },\n                  \"contact\": { \"type\": \"string\" }\n                }\n              }\n            },\n            \"blogs\": {\n              \"type\": \"array\",\n              \"items\": {\n                \"type\": \"object\",\n                \"properties\": {\n                  \"title\": { \"type\": \"string\" },\n                  \"author\": { \"type\": \"string\" },\n                  \"date\": { \"type\": \"string\" },\n                  \"content\": { \"type\": \"string\" },\n                  \"link\": { \"type\": \"string\" }\n                }\n              }\n            },\n            \"faqs\": {\n              \"type\": \"array\",\n              \"items\": {\n                \"type\": \"object\",\n                \"properties\": {\n                  \"question\": { \"type\": \"string\" },\n                  \"answer\": { \"type\": \"string\" }\n                }\n              }\n            },\n            \"contact_info\": {\n              \"type\": \"object\",\n              \"properties\": {\n                \"email\": { \"type\": \"string\" },\n                \"phone\": { \"type\": \"string\" },\n                \"address\": { \"type\": \"string\" }\n              }\n            }\n          }\n        }\n      }\n    }\n  }\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        0,
+        -160
+      ],
+      "id": "36e0011e-16fb-4519-8459-24ebe5915384",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "url": "=https://api.firecrawl.dev/v2/extract/{{$node[\"HTTP Request\"].json[\"id\"]}}\n",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer fc-66e7d057027d46de914ca754bde33ac3"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        256,
+        -160
+      ],
+      "id": "e8632b26-055d-4c69-b54b-7cc30e348fb6",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "b20edbb9-bd84-4020-b08f-bbaae05e693b",
+              "leftValue": "={{ $json.data }}",
+              "rightValue": "",
+              "operator": {
+                "type": "array",
+                "operation": "empty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        464,
+        -176
+      ],
+      "id": "d4c9611f-fcb4-4b81-95c1-07adfc628b1e",
+      "name": "If",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        672,
+        -192
+      ],
+      "id": "b7398cc6-71a0-44a1-b722-e1504946d693",
+      "name": "Wait",
+      "webhookId": "dd930d83-0e0d-4029-ab94-be19054edf7a"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2bca93bf-00e0-4772-b24c-516c00354362",
+              "name": "website_data",
+              "value": "={{$node[\"HTTP Request1\"].json[\"data\"][\"pages\"]}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        688,
+        -352
+      ],
+      "id": "a848f301-52f8-48f0-835e-1034ce47912a",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "529e6574-7424-4791-a866-e60724bdaead",
+              "name": "=prompt",
+              "value": "=Answer the user’s questions **briefly and only with exact course names and key details** based on this website data: {{$node[\"Edit Fields\"].json[\"website_data\"]}}. Do not add extra information, context, or advice.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        896,
+        -352
+      ],
+      "id": "ca5d6ae5-35e2-4235-9e4f-d5650f40c29c",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.prompt }}",
+        "messages": {
+          "messageValues": [
+            {
+              "message": "=Answer questions based on this website data: {{$node[\"Edit Fields\"].json[\"website_data\"]}}"
+            }
+          ]
+        },
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.7,
+      "position": [
+        1104,
+        -352
+      ],
+      "id": "af5fb1a7-1861-47fa-9709-85f18775c2ab",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        1040,
+        -144
+      ],
+      "id": "ebbdfb03-4172-4798-9aed-4998a1c0a27e",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "eQQPxU2mXKFCtpVh",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "849c649d-4b52-444f-a3ca-c131a3a6a8c7",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -272,
+        -160
+      ],
+      "id": "f33c515f-c0b6-4aeb-b9dd-bfefd52f479b",
+      "name": "Webhook",
+      "webhookId": "849c649d-4b52-444f-a3ca-c131a3a6a8c7"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1456,
+        -352
+      ],
+      "id": "4262d7c5-1d5d-473a-8c54-5384a494e622",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {
+    "Basic LLM Chain": [
+      {
+        "json": {
+          "text": "Here are answers based on the provided website data:\n\n1. **What does the SEO course at Edify College of IT in Faisalabad cover?**  \n   The SEO course covers Technical SEO (website structure, crawlability, indexability, mobile responsiveness), On-Page Optimization (content, meta tags, headings, URL structures, keyword research), Off-Page Strategies (link-building, social media optimization), Analytics and Reporting (using tools to track performance), and Local SEO (Google My Business optimization, local citations).\n\n2. **Why choose Edify College of IT for learning SEO?**  \n   Edify offers experienced industry expert faculty, hands-on practical learning with real-world projects, an industry-relevant and updated curriculum aligned with current SEO trends, and placement assistance with connections to internships and job opportunities.\n\n3. **Are there beginner-friendly SEO courses at Edify?**  \n   Yes. Edify provides beginner-friendly SEO training covering on-page SEO, keyword research, content optimization, and practical exercises.\n\n4. **Does Edify offer Digital Marketing courses?**  \n   Yes. The Digital Marketing course includes social media marketing, Google Analytics, email marketing, content marketing, freelancing, and SEO.\n\n5. **What tools and skills are learned in the Graphic Designing course?**  \n   The Graphic Designing course teaches Adobe Photoshop (basic and advanced), Adobe Illustrator (basic and advanced), Adobe InDesign (basic and advanced), Figma, typography, layout design, branding, and identity design.\n\n6. **Who teaches the courses at Edify?**  \n   Courses are taught by industry professionals and experienced faculty members who bring real-world expertise and practical insights.\n\n7. **What career opportunities follow completing these courses?**  \n   Graduates can pursue roles such as SEO specialist, digital marketing executive, freelance consultant, graphic designer, UI/UX designer, Android developer, Shopify e-commerce entrepreneur, and more.\n\n8. **Does the Android App Development course require prior coding experience?**  \n   No, most Android app development courses at Edify start from fundamentals and are suitable for beginners.\n\n9. **Can you work as a freelancer after completing courses like UI/UX design or digital marketing?**  \n   Yes, many students start freelancing immediately after completing such courses; Edify emphasizes freelancing skills and portfolio development.\n\n10. **What is the duration of some courses?**  \n    For example, Python for Data Science lasts 12 weeks; UI/UX Designing takes 8 weeks; Micro Degree Programs in various fields are 1 year.\n\n11. **Does Edify provide placement assistance?**  \n    Yes, the SEO course and other programs have dedicated placement support to help students secure internships and jobs.\n\n12. **What is the phone and email contact for Edify College of IT?**  \n    Phone: +92 321-8886640  \n    Email: info@edifycit.com  \n    Address: 4th Floor, Edify Building, Susan Road, Madina Town, Faisalabad\n\nIf you want detailed info about any specific course or guidance on choosing courses, feel free to ask!"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "687ea3ad-fb5e-4c6e-a885-aeb3fe94f926",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "67d2b8401ffe48d2ac1bd35b78c42622fa4837950164f22a58dbb29f19f1a2c2"
+  },
+  "id": "7JZX6YK6IZeCyk1Z",
+  "tags": []
+}
