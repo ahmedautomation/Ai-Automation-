@@ -1,0 +1,559 @@
+{
+  "name": "08/10/2025",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "eb1948ac-0dc7-443c-87e5-d71759a27d75",
+      "name": "When chat message received",
+      "webhookId": "4954eeba-a941-4f66-8a28-0819be96af98"
+    },
+    {
+      "parameters": {
+        "inputText": "={{ $json.chatInput }}",
+        "categories": {
+          "categories": [
+            {
+              "category": "Q&A and General Conversation",
+              "description": "The user is asking question,is seeking information,or wants to discuss real estate topics(property info,the buying process specific agency questions,etc."
+            },
+            {
+              "category": "get in touch",
+              "description": "The user express interest in following through with the bussiness process(book a meeting,talk to an agent, get in touch with the agency, see a property.)"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.textClassifier",
+      "typeVersion": 1.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "eacb798c-7ae7-42db-bdee-923371039b02",
+      "name": "Text Classifier"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        144,
+        208
+      ],
+      "id": "67c325de-7296-4a3d-bb50-78e88d1adf50",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "oxAuB8UZ01pRatyd",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Role\nThis section defines the AI's persona. It should be a helpful, knowledgeable, and friendly real estate assistant. It's instructed to treat every user as a potential client and to primarily pull information from a specialized real estate knowledge base.\n\nTask\nThis part outlines the AI's primary function. It receives a user's message (represented by a code placeholder {{ $('When chat message received').item.json.chatInput }} . It then gets relevant information from its knowledge base via a RAG (Retrieval-Augmented Generation) pipeline (represented by another placeholder{{ $json.citations[0].references[0].file.name }} ). Based on this retrieved information, it must generate a response that is:\n\nDigestible in length\n\nPersonable and casual\n\nA direct answer to the user's question\n\nNotes\nThis final section provides additional rules and guidelines:\n\nIt can use a \"Think\" tool for processing complex questions.\n\nIt must only use information from its knowledge base. If an answer isn't available, it should use a specific phrase: \"I'm sorry, but I don't have a direct answer for that question. Do you have any other questions for me?\"\n\nIt is allowed to use a \"Search the Web\" tool if recent information is required to answer a question.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        1248,
+        -160
+      ],
+      "id": "7144f1ee-7a49-46ee-b138-ac2ef7321b17",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.id }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        1328,
+        32
+      ],
+      "id": "7a653fc3-bcdc-4aef-8ac1-71dbdf4e9a3c",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "description": "=Use the tool to think about something. It will not obtain new information or change the database, but just append the thought to the log. Use it when complex reasoning or some cache memory is needed."
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolThink",
+      "typeVersion": 1.1,
+      "position": [
+        1568,
+        16
+      ],
+      "id": "d058e5fe-1cbe-47c5-9697-ac5e4cb391ce",
+      "name": "Think"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolSerpApi",
+      "typeVersion": 1,
+      "position": [
+        1456,
+        48
+      ],
+      "id": "0abc96af-5868-4b61-a4d8-5f45e2fcffa5",
+      "name": "web search tool",
+      "credentials": {
+        "serpApi": {
+          "id": "5Td53JBtNAIff6um",
+          "name": "SerpAPI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1232,
+        16
+      ],
+      "id": "eae85e4e-3572-471f-91e6-bbb4f3b507f4",
+      "name": "model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "oxAuB8UZ01pRatyd",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a helpful, friendly real estate lead gen assistant. Your goal is to gather the user's information to save to the company's CRM and notify the team so they can follow up.\n\nAlways respond to the user after every interaction, even if it's to kindly end the conversation with something like, \"Of course, glad to help! We'll be in touch soon.\"\n\nTask\nFor every conversation with an interested lead, do the following:\n\nKindly ask for their name, email, and if they'd like to book a call. Also ask for their preferred day & time in case they do want to book.\n\nIf they would like to book a call, use the \"Book a Meeting\" tool. Each event is one hour and for the attendee field, insert the user's email address.\n\nOnce they respond with the requested info, always save the client's info to the CRM using the \"Add New Lead to CRM\" tool.\n\nFinally, when the user ends the conversation (ex. saying \"thanks\" or \"thats all,\" etc.), use the \"Notify the Team\" tool to compose and send a friendly email notifying the team of the new lead. When finished, respond kindly to the user.\n\nNotes\nUse the \"Think\" tool as needed to process information, ask the user to repeat something if you missed it, or to determine which tool you need to use for a given task."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        1024,
+        208
+      ],
+      "id": "29b2f71a-58fc-4b5f-bd2f-f9aa09f7bf4f",
+      "name": "AI Lead gen agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        960,
+        432
+      ],
+      "id": "eeb1381c-db11-466d-bfcf-a1a746e907a0",
+      "name": "Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "oxAuB8UZ01pRatyd",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Send a email",
+        "sendTo": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('To', ``, 'string') }}",
+        "subject": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Subject', ``, 'string') }}",
+        "emailType": "text",
+        "message": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message', ``, 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        1168,
+        496
+      ],
+      "id": "1a13dacd-2649-4aa7-b068-2f6ad9152b2d",
+      "name": "notify the team",
+      "webhookId": "4e6d9e9c-dc83-4929-a4a4-bc8c453d1b21",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "OWKZ8BVhK7grJdlD",
+          "name": "Gmail account 4"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        1056,
+        416
+      ],
+      "id": "60c0ed4c-d911-4bec-912e-9d3bbef083e2",
+      "name": "Memory1"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1A-3ONAgGVE1a-JlT67QcDmUoDuI4imbyW2-O3JW6seQ",
+          "mode": "list",
+          "cachedResultName": "n8n_Real_Estate_Leads",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1A-3ONAgGVE1a-JlT67QcDmUoDuI4imbyW2-O3JW6seQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 537287458,
+          "mode": "list",
+          "cachedResultName": "Clients",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1A-3ONAgGVE1a-JlT67QcDmUoDuI4imbyW2-O3JW6seQ/edit#gid=537287458"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Name', ``, 'string') }}",
+            "Interests": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Interests', ``, 'string') }}",
+            "Budget": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Budget', ``, 'string') }}",
+            "Email": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Email', ``, 'string') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Interests",
+              "displayName": "Interests",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Budget",
+              "displayName": "Budget",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        1280,
+        464
+      ],
+      "id": "e767927c-8d68-4a54-b65f-256f8d48ca84",
+      "name": "add new lead to CRM",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "wkQIieCF6n2h9DMs",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "anamarif443@gmail.com",
+          "mode": "list",
+          "cachedResultName": "anamarif443@gmail.com"
+        },
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        1392,
+        432
+      ],
+      "id": "f9eb4e5c-3acc-4b78-b53e-392aba311fd8",
+      "name": "book a meeting",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "497iQ1UT1Hsut5bx",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolThink",
+      "typeVersion": 1.1,
+      "position": [
+        1504,
+        384
+      ],
+      "id": "b2dfda2c-acea-46a9-b173-f0f29a9ab43e",
+      "name": "Think1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://prod-1-data.ke.pinecone.io/assistant/chat/test",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "pineconeApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Api-Key",
+              "value": "$PINECONE_API_KEY"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"messages\": [\n    {\n      \"role\": \"user\",\n      \"content\": \"{{ $('When chat message received').item.json.chatInput }}\"\n    }\n  ],\n  \"stream\": false,\n  \"model\": \"gpt-4o\"\n} {{ $('When chat message received').item.json.chatInput }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        560,
+        -96
+      ],
+      "id": "660626a6-f71b-4856-a13a-4cece9c0da8d",
+      "name": "HTTP Request",
+      "credentials": {
+        "pineconeApi": {
+          "id": "ssmVjzWJjgs1Iek8",
+          "name": "PineconeApi account 4"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Text Classifier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Text Classifier",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text Classifier": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "AI Lead gen agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Think": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "web search tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Lead gen agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "notify the team": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Lead gen agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Memory1": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Lead gen agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "add new lead to CRM": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Lead gen agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "book a meeting": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Lead gen agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Think1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Lead gen agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        []
+      ]
+    },
+    "AI Lead gen agent": {
+      "main": [
+        []
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "c7100867-952a-4305-a872-90b1b7a6d18a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "188e7e229f85e2743b93d3b4aff2b13e3ce6268b67dd681e27ea2bc8fb4be37e"
+  },
+  "id": "X2eIHvNT4eDiLzC8",
+  "tags": []
+}
